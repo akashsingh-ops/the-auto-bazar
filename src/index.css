@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-teal-brand: #0799A9;
+  --color-teal-dark: #056F7B;
+  --color-teal-hover: #045963;
+  --color-teal-tint: #ebf7f8;
+  --color-navy-brand: #071B3D;
+  --color-navy-soft: #102a56;
+  --color-red-brand: #F21E3D;
+  --color-red-dark: #D9142F;
+  --color-red-hover: #b81027;
+  --color-red-tint: #fef1f3;
+  --color-canvas: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #071B3D;
+  --color-ink-muted: #4A5A70;
+  --color-ink-subtle: #64748B;
+  --color-line: #E2E8F0;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-card: 0 1px 3px rgba(7, 27, 61, 0.05), 0 6px 18px -10px rgba(7, 27, 61, 0.08);
+  --shadow-card-hover: 0 4px 12px rgba(7, 27, 61, 0.07), 0 14px 28px -12px rgba(7, 27, 61, 0.14);
+  --shadow-sheet: 0 -8px 32px rgba(7, 27, 61, 0.16);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-brand);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInFast {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fadeInFast 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sheet-up,
+  .animate-fade-in {
+    animation: none;
+  }
+}
